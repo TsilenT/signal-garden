@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Signal Garden — a daily 5×5 / 6×6 pipe puzzle. Rotate tiles to power every bloom.">
+<title>Signal Garden</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Signal <span>Garden</span></h1>
+    <p class="tagline">Rotate the vines. Wake the blooms.</p>
+  </div>
+  <div id="progress-badge" aria-live="polite">0 daily gardens completed</div>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="puzzle-title">
+    <h2 id="puzzle-title">Daily garden</h2>
+    <div class="controls">
+      <button id="daily-btn" class="primary" type="button">Daily</button>
+      <button id="practice-btn" type="button">Load practice</button>
+      <label for="seed-input">Seed</label>
+      <input id="seed-input" type="text" value="garden" autocomplete="off" spellcheck="false" aria-label="Practice seed">
+      <button id="shuffle-btn" class="ghost" type="button">New seed</button>
+    </div>
+    <div class="controls" style="margin-top:8px">
+      <button id="hint-btn" type="button">Hint (H)</button>
+      <button id="reset-btn" type="button">Reset (U)</button>
+    </div>
+    <div class="stats" aria-label="Game statistics">
+      <div><b id="moves">0</b><span>Moves</span></div>
+      <div><b id="blooms">0/0</b><span>Blooms lit</span></div>
+    </div>
+    <p id="status" role="status">Loading garden…</p>
+    <div id="grid" role="group" aria-label="Circuit tile grid"></div>
+  </section>
+
+  <section class="card help" aria-label="How to play">
+    <h2 style="margin-top:0">How to play</h2>
+    <p>Tap or click a tile to rotate it 90°. Power flows from the <b>⚡ source</b> through connected pipes. Light every <b>bloom</b> to win. The daily garden is the same for everyone that day; practice seeds are replayable forever. Your completions are saved only in this browser.</p>
+    <p>Keyboard: <kbd>Arrow keys</kbd> / <kbd>WASD</kbd> move · <kbd>Space</kbd> or <kbd>R</kbd> rotate · <kbd>H</kbd> hint · <kbd>U</kbd> reset.</p>
+  </section>
+</main>
+<footer>Signal Garden · No account, no tracking, no network requests. Works offline once loaded.</footer>
+<div id="live" class="sr-only" aria-live="polite"></div>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
